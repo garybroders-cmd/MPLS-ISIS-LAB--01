@@ -1,0 +1,40 @@
+!! IOS XR Configuration 7.11.1
+!! Last configuration change at Sun Nov 29 19:44:37 2026 by admin
+!
+hostname pe-site-4-1
+username admin
+ group root-lr
+ group cisco-support
+ secret 10 $6$v0/H40EkYVAN640.$TOfrNEGLb5yOULIZ2sZJvKvCvBqtaLCLcbtoj2AiYRsnadEMTWPeeWFsth2Obl3CRCxzLKa/TtWVSo2w10ojO0
+!
+call-home
+ service active
+ contact smart-licensing
+ profile CiscoTAC-1
+  active
+  destination transport-method email disable
+  destination transport-method http
+ !
+!
+interface MgmtEth0/RP0/CPU0/0
+ no shutdown
+ shutdown
+!
+interface GigabitEthernet0/0/0/0
+ no shutdown
+ ipv4 address 10.40.0.2 255.255.255.252
+!
+interface GigabitEthernet0/0/0/1
+ no shutdown
+ shutdown
+!
+interface GigabitEthernet0/0/0/2
+ no shutdown
+ shutdown
+!
+interface GigabitEthernet0/0/0/3
+ no shutdown
+ shutdown
+!
+end
+
