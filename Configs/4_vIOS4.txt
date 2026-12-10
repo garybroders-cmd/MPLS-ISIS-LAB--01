@@ -1,0 +1,131 @@
+!
+! Last configuration change at 18:58:09 UTC Wed Dec 9 2026
+!
+version 15.4
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname ivos4
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+no aaa new-model
+!
+!
+!
+mmi polling-interval 60
+no mmi auto-configure
+no mmi pvc
+mmi snmp-timeout 180
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+multilink bundle-name authenticated
+!
+!
+cts logging verbose
+!
+!
+!
+redundancy
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ no shutdown
+ ip address 172.16.4.1 255.255.255.255
+ ip router isis CYBER
+!
+interface GigabitEthernet0/0
+ no shutdown
+ ip address 10.5.0.2 255.255.255.252
+ ip router isis CYBER
+ duplex auto
+ speed auto
+ media-type rj45
+ mpls ip
+!
+interface GigabitEthernet0/1
+ no shutdown
+ ip address 10.6.0.2 255.255.255.252
+ ip router isis CYBER
+ duplex auto
+ speed auto
+ media-type rj45
+ mpls label protocol ldp
+ mpls ip
+!
+interface GigabitEthernet0/2
+ no shutdown
+ ip address 11.1.1.1 255.255.255.252
+ ip router isis CYBER
+ duplex auto
+ speed auto
+ media-type rj45
+ mpls ip
+!
+interface GigabitEthernet0/3
+ no shutdown
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+router isis CYBER
+ mpls ldp sync
+ net 49.0001.0000.0000.0004.00
+ is-type level-2-only
+ metric-style wide
+!
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+!
+!
+!
+mpls ldp router-id Loopback0 force
+!
+control-plane
+!
+!
+line con 0
+line aux 0
+line vty 0 4
+ login
+ transport input none
+!
+no scheduler allocate
+!
+end
