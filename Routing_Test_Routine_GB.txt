@@ -1,0 +1,55 @@
+ROUTING TEST ROUTINE - run in order, stop at the first failure.
+Expected values come from the configs; not run on live devices.
+
+1. CORE (IS-IS / LDP)
+   show isis neighbors
+   show mpls ldp neighbor
+   Neighbours expected (both commands):
+     PE-AAA 1, PE-BBB 1, vIOS1 3, vIOS2 4, vIOS3 4, vIOS4 3, vIOS5 2, vIOS6 4
+   From PE-AAA:  ping 172.2.1.1 source loopback0
+                 traceroute 172.2.1.1 source loopback0
+
+2. SITE UNDERLAY (OSPF)
+   show ip ospf neighbors
+     SPINE-AAA-1 3, SPINE-AAA-222 3, SPINE-BBB-1 1
+     LEAF-AAA-111 2, LEAF-AAA-222 2, LEAF-BBB-1 1
+
+3. VTEP ROUTES ACROSS THE CORE
+   PE-BBB:  show ip route 172.1.4.1
+            show ip route 172.1.4.2      <- fails until PE-AAA permits it
+            show ip route 172.1.4.100
+   PE-AAA:  show ip route 172.2.4.1
+   CE-BBB:  show ip route 172.1.4.2
+   CE-AAA:  show ip route 172.2.4.1
+
+4. BGP IPv4
+   PE, CE:  show ip bgp summary
+     PE-AAA 1, PE-BBB 1, CE-AAA 3, CE-BBB 2
+   Spines:  show bgp ipv4 unicast summary
+     each AAA spine 2, SPINE-BBB-1 1
+   A number under State/PfxRcd means the session is up.
+
+5. LOOPBACK PINGS
+   LEAF-AAA-111:  ping 172.2.4.1 source 172.1.4.1
+   LEAF-AAA-222:  ping 172.2.4.1 source 172.1.4.2
+   LEAF-BBB-1:    ping 172.1.4.100 source 172.2.4.1
+
+6. EVPN OVERLAY
+   show bgp l2vpn evpn summary
+     each AAA spine 3, SPINE-BBB-1 1, each leaf 3
+   Leaves:     show nve vni      (10100, 10200, 50000 Up)
+               show nve peers
+     AAA leaves: 172.2.4.1
+     BBB leaf:   172.1.4.100 (172.1.4.1 / .2 may also appear)
+   AAA leaves: show vpc          (peer adjacency and keepalive OK)
+
+7. WORKSTATIONS (test from the hosts, not from the anycast gateway)
+   a. Ping own gateway: 192.168.100.1 or 192.168.200.1
+   b. Ping a host in the same VLAN at the other site
+   c. Ping a host in the other VLAN
+   If b or c fails:  show mac address-table
+                     show l2route evpn mac all
+                     show ip arp vrf PROD
+
+8. LARGE PACKETS (expected to fail until path MTU is raised)
+   LEAF-BBB-1:  ping 172.1.4.100 source 172.2.4.1 df-bit packet-size 1522
