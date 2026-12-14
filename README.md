@@ -5,10 +5,7 @@ Route path: leaf loopback → OSPF → spine → iBGP → CE → iBGP → PE →
 Check NVE Peers</br>
 
 LEAF-BBB-1# sho nve peers</br>
-Interface Peer-IP                                 State LearnType Uptime   Router-Mac</br>
---------- --------------------------------------  ----- --------- -------- -----------------</br>
-nve1      172.1.4.1                               Up    CP        01:12:09 5016.0000.1b08</br>
-nve1      172.1.4.2                               Up    CP        00:56:16 5014.0000.1b08</br>
-nve1      172.1.4.100                             Up    CP        01:12:09 0200.ac01.0464</br>
+<img width="1318" height="211" alt="image" src="https://github.com/user-attachments/assets/41ce760f-dcf0-453f-a0c2-e4654ab15ef4" />
+
 
 
