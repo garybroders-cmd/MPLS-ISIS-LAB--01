@@ -1,5 +1,5 @@
-ROUTING TEST ROUTINE - run in order, stop at the first failure.
-Expected values come from the configs; not run on live devices.
+ROUTING TEST ROUTINE - run in order; stop at the first failure.
+Expected values come from the configs; do not run on live devices.
 
 1. CORE (IS-IS / LDP)
    show isis neighbors
@@ -41,7 +41,7 @@ Expected values come from the configs; not run on live devices.
                show nve peers
      AAA leaves: 172.2.4.1
      BBB leaf:   172.1.4.100 (172.1.4.1 / .2 may also appear)
-   AAA leaves: show vpc          (peer adjacency and keepalive OK)
+     AAA leaves: show vpc          (peer adjacency and keepalive OK)
 
 7. WORKSTATIONS (test from the hosts, not from the anycast gateway)
    a. Ping own gateway: 192.168.100.1 or 192.168.200.1
