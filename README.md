@@ -1,5 +1,7 @@
 1. Overview</br>
-Two sites (AAA and BBB) are joined across a six-router MPLS core. Each site is a chain of PE, CE, spine and leaf. The leaves use VXLAN with a BGP EVPN control plane to stretch VLAN 100 (192.168.100.0/24) between the sites.
-The core runs IS-IS Level 2 with LDP. Site underlay routes pass leaf to spine by OSPF, spine to CE to PE by iBGP (AS 65000), and are then redistributed into the core IS-IS. There is no BGP between the PEs and no MPLS VPN or VRF separation in the core.
+Two data-centre sites, AAA and BBB, run VXLAN with a BGP EVPN control plane. They are joined across a six-router IS-IS/LDP core. Each site has a spine layer (EVPN route reflector and OSPF underlay), a CE (IPv4 BGP route reflector) and a PE. AAA has two spines and a vPC leaf pair; BBB has one spine and one leaf. Everything in BGP is AS 65000.
+Route path: leaf loopback → OSPF → spine → iBGP → CE → iBGP → PE → redistributed into IS-IS → remote PE → iBGP → CE → spine. Leaves reach remote sites using the OSPF default route from their spines. Leaves also peer EVPN directly with the leaves at the other site.
+<img width="468" height="117" alt="image" src="https://github.com/user-attachments/assets/ca655657-8cfa-4bdc-8868-a4c1e27f534e" />
+
 
 
