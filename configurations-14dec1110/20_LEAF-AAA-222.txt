@@ -25,7 +25,7 @@ feature vpc
 feature nv overlay
 
 no password strength-check
-username admin password 5 $5$LJBNMN$Vd1kY7o22Tqvca2K6h.TF99QawPt/Tnh3DINSMP5rF6  role network-admin
+username admin password 5 #####  role network-admin
 ip domain-lookup
 copp profile strict
 snmp-server user admin network-admin auth md5 481B6E318A95D834C69948A6C3E9519214F0 priv aes-128 0061296E8AEC956CDEB303AC89A72B9836D2 localizedV2key
