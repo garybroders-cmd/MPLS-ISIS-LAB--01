@@ -19,7 +19,7 @@ feature bgp
 feature vn-segment-vlan-based
 feature nv overlay
 
-username admin password 5 $5$JIKLKB$X2ay/ukT7G7YRvH7oCnMKopnHyxmzxmsJTOnthn5uFD  role network-admin
+username admin password 5 #####  role network-admin
 ip domain-lookup
 copp profile strict
 snmp-server user admin network-admin auth md5 165FA55484D3A67E75E301041E66D6CEB09C priv aes-128 055BA35D9BEA9F0047D33F7F5534D7DD84B8 localizedV2key
