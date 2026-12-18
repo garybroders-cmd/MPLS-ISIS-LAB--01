@@ -22,7 +22,7 @@ feature vn-segment-vlan-based
 feature nv overlay
 
 no password strength-check
-username admin password 5 $5$MJGOOO$WzE569EFoW7G6rrlwhwzHOa1tSeDBifJF6Xh2.WWUxD  role network-admin
+username admin password 5 ##### role network-admin
 ip domain-lookup
 copp profile strict
 snmp-server user admin network-admin auth md5 364ED408D1CFF1D8CA646C9767CB61F6C57F priv aes-128 3756F63EAD056F404CEAAB0FFF5AAD6301B8 localizedV2key
