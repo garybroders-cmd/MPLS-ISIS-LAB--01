@@ -24,7 +24,7 @@ feature lacp
 feature vpc
 feature nv overlay
 
-username admin password 5 $5$HJLLNM$JR69JLvvVI6LZWazjJ0HegLqb9YdxjZ37dxLPxPZmD.  role network-admin
+username admin password 5 #####  role network-admin
 ip domain-lookup
 copp profile strict
 snmp-server user admin network-admin auth md5 367E59F2D1CE579E5012E5FE6076FDC57872 priv aes-128 321950EDC4E729F6253C84877C2BEAC07E7E localizedV2key
